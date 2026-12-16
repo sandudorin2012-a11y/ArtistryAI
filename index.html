@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101426">
+  <title>AI Drawing Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <h1>Artistry<span>AI</span></h1>
+        <small>YOUR CREATIVE UNIVERSE</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span class="save-status" id="saveStatus">● Ready to create</span>
+      <button class="top-button" id="downloadBtn">↓ Export PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <aside class="sidebar">
+      <section class="tool-section">
+        <h2>TOOLS</h2>
+
+        <div class="tool-grid">
+          <button class="tool active" data-tool="brush">
+            <span>✎</span><small>Brush</small>
+          </button>
+          <button class="tool" data-tool="eraser">
+            <span>◩</span><small>Eraser</small>
+          </button>
+          <button class="tool" data-tool="line">
+            <span>／</span><small>Line</small>
+          </button>
+          <button class="tool" data-tool="rectangle">
+            <span>▢</span><small>Rectangle</small>
+          </button>
+          <button class="tool" data-tool="circle">
+            <span>◯</span><small>Circle</small>
+          </button>
+          <button class="tool" data-tool="fill">
+            <span>▧</span><small>Background</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <h2>COLOUR</h2>
+
+        <div class="colour-picker">
+          <input type="color" id="colorPicker" value="#7357f6">
+          <div>
+            <strong id="colorHex">#7357F6</strong>
+            <small>Selected colour</small>
+          </div>
+        </div>
+
+        <div class="palette" id="palette">
+          <button style="background:#111827" data-color="#111827"></button>
+          <button style="background:#ffffff" data-color="#ffffff"></button>
+          <button style="background:#7357f6" data-color="#7357f6"></button>
+          <button style="background:#f15bb5" data-color="#f15bb5"></button>
+          <button style="background:#00bbf9" data-color="#00bbf9"></button>
+          <button style="background:#00f5d4" data-color="#00f5d4"></button>
+          <button style="background:#fee440" data-color="#fee440"></button>
+          <button style="background:#fb8500" data-color="#fb8500"></button>
+          <button style="background:#e63946" data-color="#e63946"></button>
+          <button style="background:#80b918" data-color="#80b918"></button>
+          <button style="background:#8d5524" data-color="#8d5524"></button>
+          <button style="background:#a0aec0" data-color="#a0aec0"></button>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <div class="section-heading">
+          <h2>BRUSH SIZE</h2>
+          <span id="sizeValue">8 px</span>
+        </div>
+        <input type="range" id="brushSize" min="1" max="60" value="8">
+        <div class="range-labels">
+          <small>Fine</small>
+          <small>Thick</small>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <h2>CANVAS BACKGROUND</h2>
+        <div class="background-options">
+          <button data-bg="#ffffff" class="bg-option selected" style="background:#ffffff"></button>
+          <button data-bg="#111827" class="bg-option" style="background:#111827"></button>
+          <button data-bg="#f4ead5" class="bg-option" style="background:#f4ead5"></button>
+          <button data-bg="#dbeafe" class="bg-option" style="background:#dbeafe"></button>
+        </div>
+      </section>
+
+      <section class="tool-section history-section">
+        <h2>HISTORY</h2>
+        <div class="history-buttons">
+          <button id="undoBtn">↶ Undo</button>
+          <button id="redoBtn">↷ Redo</button>
+        </div>
+        <button class="clear-button" id="clearBtn">⌫ Clear canvas</button>
+      </section>
+    </aside>
+
+    <section class="canvas-area">
+      <div class="canvas-heading">
+        <div>
+          <h2>My Canvas</h2>
+          <p>Bring your imagination to life.</p>
+        </div>
+        <div class="canvas-meta">
+          <span id="canvasDimensions">1000 × 650</span>
+          <span class="live-dot"></span>
+        </div>
+      </div>
+
+      <div class="canvas-container">
+        <canvas id="drawingCanvas" width="1000" height="650"></canvas>
+      </div>
+
+      <div class="canvas-footer">
+        <span>✦ Every masterpiece begins with an idea.</span>
+        <span id="toolStatus">Brush selected</span>
+      </div>
+    </section>
+
+    <aside class="generator-panel">
+      <div class="generator-header">
+        <div class="sparkle-icon">✦</div>
+        <div>
+          <h2>Artwork Generator</h2>
+          <p>Turn your ideas into artwork.</p>
+        </div>
+      </div>
+
+      <label for="artPrompt">DESCRIBE YOUR ARTWORK</label>
+      <textarea id="artPrompt" placeholder="A magical floating island above the clouds, glowing waterfalls, beautiful stars and a dreamy sunset..."></textarea>
+
+      <label>ART STYLE</label>
+      <div class="style-grid">
+        <button class="style-button selected" data-style="fantasy">🌌 Fantasy</button>
+        <button class="style-button" data-style="abstract">🎨 Abstract</button>
+        <button class="style-button" data-style="nature">🌿 Nature</button>
+        <button class="style-button" data-style="space">🚀 Space</button>
+        <button class="style-button" data-style="minimal">◈ Minimal</button>
+        <button class="style-button" data-style="dream">☁ Dream</button>
+      </div>
+
+      <label>COLOUR MOOD</label>
+      <select id="moodSelect">
+        <option value="vibrant">Vibrant and colourful</option>
+        <option value="sunset">Warm sunset</option>
+        <option value="ocean">Ocean blue</option>
+        <option value="neon">Neon glow</option>
+        <option value="pastel">Soft pastel</option>
+        <option value="monochrome">Monochrome</option>
+      </select>
+
+      <button id="generateBtn" class="generate-button">
+        <span>✦</span> Generate Artwork
+      </button>
+
+      <p class="generator-note">
+        Creates original procedural artwork in your browser. No API key required.
+      </p>
+
+      <div class="generator-divider"></div>
+
+      <h3>CREATIVE IDEAS</h3>
+      <div class="ideas">
+        <button data-prompt="A futuristic city at night with glowing skyscrapers, flying vehicles and beautiful neon lights.">🏙️ Futuristic city</button>
+        <button data-prompt="A peaceful enchanted forest with glowing flowers, magical trees and fireflies.">🌳 Enchanted forest</button>
+        <button data-prompt="A beautiful galaxy with colourful planets, sparkling stars and cosmic clouds.">🪐 Cosmic galaxy</button>
+        <button data-prompt="A majestic mountain landscape with waterfalls, green valleys and a golden sunrise.">⛰️ Mountain paradise</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+    <span>ARTISTRY AI STUDIO</span>
+    <span>Made for creative minds ✦</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
